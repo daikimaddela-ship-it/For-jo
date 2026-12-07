@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f3">
+  <title>For Jo, with love</title>
+  <style>
+    :root {
+      --paper: #fbfaf8;
+      --ink: #34312f;
+      --muted: #89827c;
+      --line: #e9e4de;
+      --rose: #b77d83;
+      --rose-soft: #f3e7e6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+    }
+    main { width: min(100%, 680px); }
+    .topline {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .intro { text-align: center; padding: 20px 0 42px; }
+    .tiny-heart { color: var(--rose); font-size: 20px; margin-bottom: 20px; }
+    h1 {
+      font-size: clamp(34px, 8vw, 54px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+      margin: 0 0 15px;
+    }
+    .subtitle {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    .envelope-wrap { display: grid; place-items: center; padding: 8px 0 36px; }
+    .envelope {
+      width: 190px;
+      height: 128px;
+      border: 1px solid #dfd5ce;
+      background: #f3ece6;
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(69, 53, 43, .07);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .envelope:hover { transform: translateY(-4px); box-shadow: 0 17px 36px rgba(69,53,43,.11); }
+    .envelope:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-offset: 5px; }
+    .envelope:before, .envelope:after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+    }
+    .envelope:before {
+      background: linear-gradient(145deg, transparent 49.5%, #e4d9d1 50%, transparent 50.5%),
+                  linear-gradient(215deg, transparent 49.5%, #e4d9d1 50%, transparent 50.5%);
+    }
+    .flap {
+      position: absolute; inset: 0 0 auto; height: 65%;
+      background: #eee4dc; clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid #dfd5ce;
+      transform-origin: top; transition: transform .55s ease; z-index: 2;
+    }
+    .seal {
+      position: absolute; z-index: 3; left: 50%; top: 48%;
+      transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--rose); color: white; display: grid; place-items: center;
+      font: 14px Arial, sans-serif;
+    }
+    .hint { font: 11px Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .letter {
+      display: none; background: #fffefd; border: 1px solid var(--line);
+      padding: clamp(26px, 7vw, 54px); margin: 0 auto 28px;
+      box-shadow: 0 16px 48px rgba(53, 43, 35, .045);
+      animation: appear .7s ease both;
+    }
+    .letter.show { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .letter-label {
+      font: 10px Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 30px;
+    }
+    .letter h2 { font-size: clamp(25px, 5vw, 34px); font-weight: 400; margin: 0 0 28px; letter-spacing: -.025em; }
+    .letter p { font-size: 16px; line-height: 1.9; color: #514b46; margin: 0 0 20px; }
+    .signoff { margin-top: 32px !important; color: var(--ink) !important; }
+    .closing { text-align: center; color: var(--muted); font: 11px Arial, sans-serif; letter-spacing: .12em; padding: 12px 0 4px; }
+    .reopen {
+      display: none; margin: 22px auto 0; background: transparent; border: 1px solid var(--line);
+      color: var(--muted); padding: 11px 18px; border-radius: 30px;
+      font: 11px Arial, sans-serif; letter-spacing: .08em; cursor: pointer;
+    }
+    .reopen.show { display: block; }
+    footer { text-align: center; color: #aaa29b; font: 10px Arial, sans-serif; letter-spacing: .1em; padding-top: 38px; }
+    @media (max-width: 480px) {
+      .topline { margin-bottom: 34px; }
+      .intro { padding-bottom: 30px; }
+      .letter p { font-size: 15px; line-height: 1.85; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topline">A little something, made with love</div>
+    <section class="intro" id="intro">
+      <div class="tiny-heart">♡</div>
+      <h1>For you, Jo.</h1>
+      <div class="subtitle">A birthday letter, from someone who loves you.</div>
+    </section>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <button class="envelope" id="openLetter" aria-label="Open your birthday letter">
+        <span class="flap"></span>
+        <span class="seal">♡</span>
+      </button>
+      <div class="hint">A letter is waiting for you</div>
+    </div>
+
+    <article class="letter" id="letter" aria-live="polite">
+      <div class="letter-label">December 7 · Just for you</div>
+      <h2>Happy birthday, Jo.</h2>
+      <p>I wanted you to know how grateful I am meeting you, eversince we risk on us you’ve change a part of me that only love can change, I’ll never forget the day you cried because you’re falling in love with me and you crying because you think I’m not ready to reciprocate it, the first time we’ve met I’ve only think that we are going to be friends but destiny has its own way to leads us here. Those are the things I will always cherish forever.</p>
+      <p>I admire the things you do to make me appreciate the things I’ve done with efforts, I admire how genuine you are to everyone. Being with you gave me a lot of reasons to love you more. I hope this letter will make you feel loved, appreciated, and respected.</p>
+      <p>I’am really scared to love you in the first place but things are different when I heard you cry that’s when I knew that things are different when you have something you want to feel valued or something I want to protect. Rest assured that I will do my very best and be brave enough to choose you every single time.</p>
+      <p class="signoff">I LOVE YOU SO MUCH, BABY!! 💗💗💗</p>
+      <div class="closing">ALWAYS CHOOSING YOU ♡</div>
+    </article>
+
+    <button class="reopen" id="closeLetter">Close the letter</button>
+    <footer>MADE FOR JO · WITH LOVE</footer>
+  </main>
+  <script>
+    const openButton = document.getElementById('openLetter');
+    const closeButton = document.getElementById('closeLetter');
+    const letter = document.getElementById('letter');
+    const envelopeWrap = document.getElementById('envelopeWrap');
+    const intro = document.getElementById('intro');
+
+    openButton.addEventListener('click', () => {
+      letter.classList.add('show');
+      closeButton.classList.add('show');
+      envelopeWrap.style.display = 'none';
+      intro.style.paddingBottom = '24px';
+      letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    closeButton.addEventListener('click', () => {
+      letter.classList.remove('show');
+      closeButton.classList.remove('show');
+      envelopeWrap.style.display = 'grid';
+      intro.style.paddingBottom = '';
+      intro.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
